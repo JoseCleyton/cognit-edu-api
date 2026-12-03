@@ -1,0 +1,66 @@
+spring:
+  config:
+    import: ${SECRET_MANAGER_CONFIG_IMPORT:sm@}
+  cloud:
+    gcp:
+      secretmanager:
+        project-id: cognit-edu-front
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:no-reply@cognit-edu.com}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${SMTP_AUTH:true}
+      mail.smtp.starttls.enable: ${SMTP_STARTTLS:true}
+      mail.smtp.connectiontimeout: ${SMTP_CONNECTION_TIMEOUT_MS:10000}
+      mail.smtp.timeout: ${SMTP_TIMEOUT_MS:10000}
+      mail.smtp.writetimeout: ${SMTP_WRITE_TIMEOUT_MS:10000}
+  application:
+    name: cognit-edu
+  autoconfigure:
+    exclude: org.springframework.ai.vectorstore.pgvector.autoconfigure.PgVectorStoreAutoConfiguration
+  datasource:
+    url: ${NEON_POSTGRES_STRING_CONNECT}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+app:
+  public-url: ${APP_PUBLIC_URL:http://localhost:4200}
+  cors:
+    allowed-origin: https://cognit-edu-front.firebaseapp.com
+  licensing:
+    enforcement:
+      enabled: ${LICENSE_ENFORCEMENT_ENABLED:false}
+  bootstrap:
+    demo-users:
+      enabled: true
+      password: SenhaDemo#2025
+  security:
+    jwt:
+      secret: ${JWT_SECRET:dev-only-secret-change-me-0123456789abcdef}
+      issuer: ${JWT_ISSUER:cognit-edu}
+      audience: ${JWT_AUDIENCE:cognit-edu-api}
+      lifetime: ${JWT_LIFETIME:PT15M}
+mercado-pago:
+  access-token: ${MERCADO_PAGO_ACCESS_TOKEN}
+  return-base-url: ${MERCADO_PAGO_RETURN_BASE_URL}
+  api-url: https://api.mercadopago.com
+
+cognit:
+  ai:
+    api-key: ${AI_API_KEY}
+    provider: openai
+    model: ${AI_MODEL:gpt-6-luna}
+    embedding-model: ${AI_EMBEDDING_MODEL:text-embedding-3-small}
+    embedding-dimensions: 768
+    daily-limit: ${AI_DAILY_LIMIT:30}
+
+server:
+  port: ${PORT:8080}
